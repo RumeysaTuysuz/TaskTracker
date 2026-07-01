@@ -81,3 +81,85 @@ Handles database operations using Entity Framework Core and SQLite.
 
 ### TaskTracker.Domain
 Contains the domain entities and relationships.
+
+
+Domain Design Decisions
+
+Before implementing the entities, the domain model was kept intentionally simple.
+
+The goal is to satisfy the case requirements without adding unnecessary complexity.
+
+## Planned Entities
+
+### Category
+
+Properties:
+- Id
+- Name
+
+### TaskItem
+
+Properties:
+- Id
+- Title
+- IsCompleted
+- CategoryId
+- Category
+
+## Relationship
+
+One Category can contain many TaskItems.
+
+Each TaskItem belongs to exactly one Category.
+
+# 7. Project References
+
+Before implementing the code, the dependencies between projects were planned.
+
+The goal is to keep the architecture loosely coupled.
+
+## Planned References
+
+TaskTracker.Console
+→ TaskTracker.Business
+
+TaskTracker.Business
+→ TaskTracker.Domain
+
+TaskTracker.Data
+→ TaskTracker.Domain
+
+TaskTracker.Domain
+
+No project references.
+
+## Reason
+
+The Domain layer should not depend on any other layer.
+
+Other layers depend on the Domain because it contains the core business entities.
+
+# 8. Entity Implementation
+
+Entities were implemented in the Domain layer.
+
+## Category
+
+- Id (Primary Key)
+- Name
+
+Represents a task grouping structure.
+
+## TaskItem
+
+- Id
+- Title
+- IsCompleted
+- CategoryId (Foreign Key)
+- Category (Navigation Property)
+
+## EF Core Conventions Used
+
+- "Id" is automatically treated as Primary Key
+- Foreign Key relationship is inferred via "CategoryId"
+- Navigation property enables relational access between entities
