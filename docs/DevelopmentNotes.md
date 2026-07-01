@@ -1,6 +1,6 @@
-Task Tracker Console Application
+## Task Tracker Console Application
 
-Case Analysis
+### Case Analysis
 
 Purpose: develop a simple task tracking application that runs on the console. The application should allow users to manage categories and tasks while storing data permanently in a SQLite database.
 
@@ -20,7 +20,7 @@ Technical Requirements
 - README Documentation
 
 
-Requirement Analysis
+### Requirement Analysis
 
 fr-1 -> User can add a category.
 fr-2 -> User can list categories.
@@ -41,3 +41,43 @@ Relationship: One Categpry -> Many TaskItem
 This relationship will be implemented using a foreing key.
 
 
+### Architecture Planning
+The application will be developed us,ng a simple layered architecture.
+The purpose is to separate responsibilities and make the code easier to maintain and test.
+
+Planned Layers
+
+Presentation Layer
+- Console menus
+- User interaction
+
+Business Layer
+- Business rules
+- Application services
+
+Data Access Layer
+- Entity Framework Core
+- SQLite
+- Database operations
+
+Domain Layer
+- Entities
+- Relationships
+
+## Solution Structure
+
+The solution is organized into four separate projects to achieve a layered architecture.
+
+Projects
+
+### TaskTracker.Console
+Responsible for user interaction and console menus.
+
+### TaskTracker.Business
+Contains business logic and application services.
+
+### TaskTracker.Data
+Handles database operations using Entity Framework Core and SQLite.
+
+### TaskTracker.Domain
+Contains the domain entities and relationships.
