@@ -163,3 +163,74 @@ Represents a task grouping structure.
 - "Id" is automatically treated as Primary Key
 - Foreign Key relationship is inferred via "CategoryId"
 - Navigation property enables relational access between entities
+
+
+# 9. Data Access Planning
+
+The next step is to configure the data access layer.
+
+Entity Framework Core will be used as the ORM.
+
+SQLite will be used as the database provider.
+
+## DbContext
+
+A custom DbContext class will be created.
+
+Its responsibility is to:
+
+- Manage entity sets
+- Handle database connections
+- Track entity changes
+- Execute database operations
+
+
+## SQLite Provider
+
+Entity Framework Core supports multiple database systems through providers.
+
+For this project, SQLite is selected because:
+
+- Lightweight
+- No installation required
+- Database is stored in a single file
+- Suitable for small console applications
+
+Package:
+
+Microsoft.EntityFrameworkCore.Sqlite
+
+
+# 11. DbContext
+
+Entity Framework Core requires a class that represents the application's database session.
+
+A custom AppDbContext will be created by inheriting from DbContext.
+
+## Responsibilities
+
+- Expose database tables through DbSet properties.
+- Manage entity tracking.
+- Execute database operations.
+- Handle database connection.
+
+
+# 13. AppDbContext Implementation
+
+The custom AppDbContext class has been created.
+
+## Constructor
+
+AppDbContext receives DbContextOptions<AppDbContext> through Dependency Injection.
+
+The options object is passed to the base DbContext class.
+
+## DbSets
+
+DbSet<Category> Categories
+
+Represents the Categories table.
+
+DbSet<TaskItem> TaskItems
+
+Represents the TaskItems table.
